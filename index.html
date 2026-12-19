@@ -1,253 +1,504 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1e293b">
-  <meta name="description" content="ديوان تفاعلي مختار من شعراء العصر الجاهلي">
-  <title>ديوان شعراء العصر الجاهلي</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#172d26">
+  <meta name="description" content="ديوان — مكتبة ثقافية مفتوحة لسير شعراء العصر الجاهلي وقصائدهم.">
+  <title>ديوان | شعراء العصر الجاهلي</title>
   <style>
     :root {
       color-scheme: light;
-      --bg: #f8fafc; --card: #fff; --text: #0f172a; --muted: #64748b;
-      --primary: #a64b08; --primary-soft: #fef3c7; --border: #e2e8f0;
-      --header: #1e293b; --shadow: 0 8px 24px rgba(15, 23, 42, .06);
+      --ink: #1d2924;
+      --muted: #77786d;
+      --green: #18372d;
+      --green-2: #244b3d;
+      --gold: #c28f48;
+      --gold-light: #ead9b9;
+      --paper: #f7f4ed;
+      --card: #fffefa;
+      --line: #e8e2d6;
+      --serif: "Noto Naskh Arabic", "Amiri", "Times New Roman", serif;
+      --sans: "Segoe UI", Tahoma, Arial, sans-serif;
+      --shadow: 0 16px 42px rgba(28, 37, 31, .07);
     }
-    [data-theme="dark"] {
-      color-scheme: dark;
-      --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #a8b4c5;
-      --primary: #fbbf24; --primary-soft: #422006; --border: #334155;
-      --header: #020617; --shadow: 0 8px 24px rgba(0, 0, 0, .18);
-    }
+
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; padding-bottom: 88px; background: var(--bg); color: var(--text); font-family: 'Tajawal', sans-serif; transition: background .2s, color .2s; }
-    button, input { font: inherit; }
-    button { -webkit-tap-highlight-color: transparent; }
-    .topbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px max(18px, calc((100% - 900px) / 2)); background: var(--header); color: #fff; box-shadow: 0 2px 12px #0002; }
-    .brand { display: flex; align-items: center; gap: 11px; }
-    .brand-mark { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid #ffffff38; border-radius: 14px; background: #ffffff12; font-size: 22px; }
-    h1 { margin: 0; color: #fbbf24; font-family: 'Amiri', serif; font-size: 1.35rem; }
-    .subtitle { margin-top: 1px; color: #cbd5e1; font-size: .82rem; }
-    .icon-button { min-width: 42px; min-height: 42px; border: 1px solid #ffffff30; border-radius: 12px; background: #ffffff12; color: #fff; cursor: pointer; font-size: 1.15rem; }
-    main { max-width: 900px; margin: auto; }
-    .intro { padding: 22px 18px 10px; }
-    .intro h2 { margin: 0 0 5px; font-family: 'Amiri', serif; font-size: 1.55rem; }
-    .intro p { margin: 0; color: var(--muted); line-height: 1.7; }
-    .search-wrap { padding: 12px 18px 4px; }
-    .search { display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); box-shadow: var(--shadow); }
-    .search span { color: var(--muted); font-size: 1.1rem; }
-    .search input { width: 100%; min-height: 48px; border: 0; outline: 0; background: transparent; color: var(--text); }
-    .search input::placeholder { color: var(--muted); }
-    .poets { display: flex; gap: 9px; overflow-x: auto; padding: 12px 18px 15px; scrollbar-width: none; }
-    .poets::-webkit-scrollbar { display: none; }
-    .chip { flex: 0 0 auto; padding: 8px 15px; border: 1px solid var(--border); border-radius: 99px; background: var(--card); color: var(--text); cursor: pointer; }
-    .chip.active { border-color: var(--primary); background: var(--primary); color: #fff; }
-    .results { padding: 0 18px; }
-    .result-count { margin: 0 0 12px; color: var(--muted); font-size: .9rem; }
-    .poem-card { margin-bottom: 15px; padding: 18px; border: 1px solid var(--border); border-radius: 18px; background: var(--card); box-shadow: var(--shadow); }
-    .poem-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px dashed var(--border); }
-    .poem-title { margin: 0; color: var(--primary); font-family: 'Amiri', serif; font-size: 1.35rem; }
-    .poet-badge { flex: 0 0 auto; padding: 5px 10px; border-radius: 9px; background: var(--primary-soft); color: var(--primary); font-size: .85rem; font-weight: 700; }
-    .verses { padding-top: 8px; font-family: 'Amiri', serif; font-size: 1.24rem; line-height: 1.9; }
-    .verse { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 7px 0; border-bottom: 1px solid color-mix(in srgb, var(--border), transparent 35%); }
-    .ajuz { text-align: left; }
-    .actions { display: flex; gap: 9px; margin-top: 13px; padding-top: 12px; border-top: 1px solid var(--border); }
-    .action { flex: 1; min-height: 40px; border: 1px solid var(--border); border-radius: 11px; background: var(--bg); color: var(--text); cursor: pointer; }
-    .action:hover, .icon-button:hover { filter: brightness(1.08); }
-    .action.favorite.active { border-color: #fecaca; background: #fee2e2; color: #b91c1c; }
-    [data-theme="dark"] .action.favorite.active { border-color: #7f1d1d; background: #450a0a; color: #fca5a5; }
-    .empty { padding: 34px 18px; border: 1px dashed var(--border); border-radius: 16px; color: var(--muted); text-align: center; line-height: 1.8; }
-    .bottom-nav { position: fixed; inset: auto 0 0; z-index: 5; display: flex; justify-content: center; gap: 8px; padding: 8px 12px max(8px, env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: var(--card); }
-    .nav-item { display: flex; min-width: 90px; align-items: center; gap: 5px; flex-direction: column; padding: 5px 12px; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: .82rem; }
-    .nav-item.active { color: var(--primary); font-weight: 700; }
-    .nav-icon { font-size: 1.2rem; }
-    .toast { position: fixed; right: 50%; bottom: 86px; z-index: 10; max-width: calc(100vw - 32px); padding: 11px 18px; transform: translateX(50%); border-radius: 99px; background: #1e293b; color: #fff; text-align: center; box-shadow: var(--shadow); }
-    .toast[hidden] { display: none; }
-    @media (max-width: 600px) {
-      .topbar { padding-inline: 16px; }
-      .intro { padding-top: 18px; }
-      .verse { grid-template-columns: 1fr; gap: 0; }
-      .ajuz { margin-top: -3px; }
-      .poem-card { padding: 15px; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.7;
     }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+
+    .topbar {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      background: var(--green);
+      color: #fff;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 1.3rem; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark {
+      display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid rgba(234,217,185,.65);
+      border-radius: 50%; color: var(--gold-light); font-family: var(--serif); font-size: 1.25rem;
+    }
+    .nav-links { display: flex; gap: 28px; color: rgba(255,255,255,.77); font-size: .92rem; }
+    .nav-links a:hover { color: #fff; }
+    .nav-note { color: var(--gold-light); font-size: .84rem; }
+
+    .hero {
+      position: relative; overflow: hidden; color: #fff;
+      background:
+        radial-gradient(ellipse at 12% 110%, rgba(194,143,72,.19), transparent 37%),
+        linear-gradient(118deg, #173329 5%, #1d4034 57%, #244b3d 100%);
+      padding: 78px 0 76px;
+    }
+    .hero::after {
+      content: "ديوان"; position: absolute; left: 3%; bottom: -96px; color: rgba(255,255,255,.035);
+      font-family: var(--serif); font-size: clamp(9rem, 24vw, 21rem); line-height: 1; pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 760px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--gold-light); font-size: .86rem; font-weight: 700; }
+    .eyebrow::before { content: ""; width: 23px; height: 1px; background: var(--gold); }
+    h1 { margin: 16px 0 12px; font-family: var(--serif); font-size: clamp(2.35rem, 6vw, 4.5rem); line-height: 1.22; font-weight: 700; letter-spacing: -.035em; }
+    .hero p { margin: 0; max-width: 610px; color: rgba(255,255,255,.76); font-size: 1.04rem; }
+    .hero-search {
+      display: flex; align-items: center; gap: 12px; max-width: 650px; margin-top: 31px; padding: 7px;
+      background: #fffefa; border: 1px solid rgba(255,255,255,.35); border-radius: 12px; box-shadow: 0 15px 35px rgba(0,0,0,.15);
+    }
+    .search-icon { width: 21px; height: 21px; margin-inline: 10px 0; color: #7e857c; flex: 0 0 auto; }
+    .hero-search input { width: 100%; min-width: 0; border: 0; outline: 0; color: var(--ink); background: transparent; padding: 10px 0; }
+    .hero-search input::placeholder { color: #99998f; }
+    .search-button { border: 0; border-radius: 8px; padding: 10px 21px; background: var(--gold); color: #fff; font-weight: 700; white-space: nowrap; }
+    .search-button:hover { background: #a97935; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 21px; color: rgba(255,255,255,.69); font-size: .83rem; }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+    .hero-meta b { color: var(--gold-light); font-weight: 700; }
+
+    .main { padding: 51px 0 78px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 22px; }
+    .section-heading h2 { margin: 5px 0 0; font-family: var(--serif); font-size: 1.75rem; line-height: 1.4; }
+    .section-kicker { color: var(--gold); font-size: .82rem; font-weight: 800; letter-spacing: .02em; }
+    .section-description { margin: 5px 0 0; color: var(--muted); font-size: .91rem; }
+    .text-link { border: 0; background: transparent; color: var(--green-2); font-weight: 700; padding: 8px 0; }
+    .text-link:hover { color: var(--gold); }
+
+    .poet-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 49px; }
+    .poet-chip {
+      display: flex; align-items: center; gap: 11px; min-height: 72px; padding: 12px;
+      border: 1px solid var(--line); border-radius: 10px; background: rgba(255,254,250,.66);
+      text-align: right; transition: .18s ease;
+    }
+    .poet-chip:hover, .poet-chip.active { border-color: #bda477; background: #fffefa; transform: translateY(-2px); }
+    .poet-avatar {
+      display: grid; place-items: center; width: 39px; height: 39px; flex: 0 0 auto; border-radius: 50%;
+      background: #eee8d9; color: var(--green); font-family: var(--serif); font-weight: 700;
+    }
+    .poet-chip strong { display: block; font-size: .87rem; }
+    .poet-chip small { display: block; color: var(--muted); font-size: .72rem; white-space: nowrap; }
+
+    .library-tools { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn { border: 1px solid var(--line); border-radius: 99px; padding: 7px 15px; background: transparent; color: #686b62; font-size: .85rem; }
+    .filter-btn:hover, .filter-btn.active { border-color: var(--green); background: var(--green); color: #fff; }
+    .result-count { color: var(--muted); font-size: .84rem; white-space: nowrap; }
+    .poem-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .poem-card {
+      display: flex; flex-direction: column; min-height: 282px; padding: 21px 22px 18px;
+      border: 1px solid var(--line); border-radius: 12px; background: var(--card); box-shadow: 0 4px 14px rgba(31,40,33,.025);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .poem-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .poem-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .poet-label { color: var(--green-2); font-size: .83rem; font-weight: 800; }
+    .poem-era { color: #929084; font-size: .76rem; }
+    .poem-card h3 { margin: 16px 0 8px; font-family: var(--serif); font-size: 1.35rem; line-height: 1.4; }
+    .poem-lines { margin: 0; color: #55574e; font-family: var(--serif); font-size: 1.08rem; line-height: 2; }
+    .poem-lines span { display: block; }
+    .poem-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 18px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { border-radius: 99px; padding: 3px 9px; background: #f2efe7; color: #747468; font-size: .72rem; }
+    .card-actions { display: flex; align-items: center; gap: 5px; }
+    .icon-button { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent; color: #72766d; }
+    .icon-button:hover { background: #f1eee6; color: var(--green); }
+    .icon-button.saved { color: #a5493e; }
+    .icon-button svg { width: 18px; height: 18px; }
+    .read-more { border: 0; background: transparent; color: var(--green-2); font-size: .82rem; font-weight: 800; padding: 7px 2px; }
+    .read-more:hover { color: var(--gold); }
+    .empty-state { grid-column: 1 / -1; padding: 45px 20px; border: 1px dashed #d8d1c3; border-radius: 12px; color: var(--muted); text-align: center; }
+
+    .quote-banner {
+      position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center; gap: 30px;
+      margin-top: 57px; padding: 31px 38px; border-radius: 14px; background: #eee9dc;
+    }
+    .quote-banner::after { content: "“"; position: absolute; left: 28px; top: -56px; color: rgba(194,143,72,.13); font: 13rem/1 Georgia,serif; }
+    .quote-copy { position: relative; z-index: 1; }
+    .quote-copy p { margin: 0; font-family: var(--serif); font-size: clamp(1.2rem, 3vw, 1.7rem); line-height: 1.65; }
+    .quote-copy small { display: block; margin-top: 8px; color: var(--muted); }
+    .quote-mark { flex: 0 0 auto; color: var(--gold); font-size: 2.5rem; }
+    footer { border-top: 1px solid var(--line); padding: 23px 0; color: var(--muted); font-size: .82rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 18px; }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 10; display: none; place-items: center; padding: 20px; background: rgba(16,25,20,.62); }
+    .modal-backdrop.open { display: grid; }
+    .modal { position: relative; width: min(620px, 100%); max-height: min(82vh, 760px); overflow: auto; padding: 30px; border-radius: 14px; background: var(--card); box-shadow: 0 30px 90px rgba(0,0,0,.25); }
+    .modal-close { position: absolute; top: 14px; left: 14px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: #f2efe7; color: var(--ink); font-size: 1.3rem; }
+    .modal h2 { margin: 9px 36px 5px 0; font-family: var(--serif); font-size: 2rem; }
+    .modal .modal-poet { color: var(--green-2); font-weight: 800; }
+    .modal .full-poem { margin: 22px 0; padding: 20px; border-block: 1px solid var(--line); font-family: var(--serif); font-size: 1.22rem; line-height: 2.15; white-space: pre-line; }
+    .modal .modal-note { margin: 0; color: var(--muted); font-size: .87rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 900px) {
+      .poet-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .poem-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .topbar { height: 64px; }
+      .nav-links { display: none; }
+      .nav-note { font-size: .76rem; }
+      .hero { padding: 57px 0 53px; }
+      .hero p { font-size: .95rem; }
+      .hero-search { gap: 7px; margin-top: 23px; }
+      .hero-search input { font-size: .9rem; }
+      .search-button { padding: 9px 13px; font-size: .87rem; }
+      .hero-meta { gap: 10px 16px; }
+      .main { padding-top: 37px; }
+      .section-heading { align-items: start; }
+      .section-heading h2 { font-size: 1.5rem; }
+      .section-description { font-size: .84rem; }
+      .poet-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 37px; }
+      .poet-chip { min-height: 64px; padding: 9px; gap: 8px; }
+      .poet-avatar { width: 35px; height: 35px; }
+      .poet-chip strong { font-size: .8rem; }
+      .poet-chip small { font-size: .68rem; }
+      .library-tools { align-items: start; flex-direction: column; }
+      .filters { gap: 6px; }
+      .filter-btn { padding: 6px 12px; font-size: .8rem; }
+      .poem-grid { grid-template-columns: 1fr; gap: 11px; }
+      .poem-card { min-height: 250px; padding: 19px; }
+      .quote-banner { padding: 23px 20px; margin-top: 40px; }
+      .quote-mark { font-size: 2rem; }
+      .footer-inner { flex-direction: column; gap: 2px; }
+      .modal { padding: 25px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><div class="brand-mark" aria-hidden="true">📜</div><div><h1>ديوان العصر الجاهلي</h1><div class="subtitle">مختارات من عيون الشعر العربي</div></div></div>
-    <button class="icon-button" id="themeButton" type="button" aria-label="تفعيل الوضع الداكن" title="تغيير المظهر">🌙</button>
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="ديوان، الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true">د</span>
+        <span>دِيـوان</span>
+      </a>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="#poets">الشعراء</a>
+        <a href="#library">القصائد</a>
+        <a href="#about">عن المكتبة</a>
+      </nav>
+      <span class="nav-note">مكتبة الشعر العربي القديم</span>
+    </div>
   </header>
-  <main>
-    <section class="intro" aria-labelledby="pageTitle"><h2 id="pageTitle">رحلة في الشعر الجاهلي</h2><p>تصفّح أبياتًا مختارة، وابحث عن شاعر أو قصيدة، واحفظ ما تحب في مفضلتك.</p></section>
-    <div class="search-wrap"><label class="search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="ابحث عن شاعر أو قصيدة أو بيت..." aria-label="ابحث في الديوان"></label></div>
-    <div class="poets" id="poetsList" aria-label="تصفية حسب الشاعر"></div>
-    <section class="results" id="poemsContainer" aria-live="polite"></section>
-  </main>
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
-    <button class="nav-item active" type="button" data-tab="all"><span class="nav-icon" aria-hidden="true">📜</span><span>الديوان</span></button>
-    <button class="nav-item" type="button" data-tab="fav"><span class="nav-icon" aria-hidden="true">❤️</span><span>المفضلة</span></button>
-    <button class="nav-item" type="button" data-tab="share"><span class="nav-icon" aria-hidden="true">🔗</span><span>مشاركة</span></button>
-  </nav>
-  <script>
-    const poems = [
-      { id: 1, poet: 'امرؤ القيس', title: 'معلقة امرئ القيس (قفا نبك)', verses: [
-        { sadr: 'قِفَا نَبْكِ مِنْ ذِكْرَى حَبِيبٍ ومَنْزِلِ', ajuz: 'بِسِقْطِ اللِّوَى بَيْنَ الدَّخُولِ فَحَوْمَلِ' },
-        { sadr: 'فَتُوضِحَ فَالْمِقْرَاةِ لَمْ يَعْفُ رَسْمُهَا', ajuz: 'لِمَا نَسَجَتْهَا مِنْ جَنُوبٍ وشَمْأَلِ' },
-        { sadr: 'تَرَى بَعَرَ الأَرْآمِ فِي عَرَصَاتِهَا', ajuz: 'وَقِيعَانِهَا كَأَنَّهُ حَبُّ فُلْفُلِ' },
-        { sadr: 'أَلاَ أَيُّهَا اللَّيْلُ الطَّوِيلُ أَلاَ انْجَلِي', ajuz: 'بِصُبْحٍ وَمَا الإِصْبَاحُ مِنْكَ بِأَمْثَلِ' },
-        { sadr: 'مِكَرٍّ مِفَرٍّ مُقْبِلٍ مُدْبِرٍ مَعاً', ajuz: 'كَجُلْمُودِ صَخْرٍ حَطَّهُ السَّيْلُ مِنْ عَلِ' }
-      ]},
-      { id: 2, poet: 'عنترة بن شداد', title: 'معلقة عنترة (هل غادر الشعراء)', verses: [
-        { sadr: 'هَلْ غَادَرَ الشُّعَرَاءُ مِنْ مُتَرَدَّمِ', ajuz: 'أَمْ هَلْ عَرَفْتَ الدَّارَ بَعْدَ تَوَهُّمِ' },
-        { sadr: 'يَا دَارَ عَبْلَةَ بِالجَوَاءِ تَكَلَّمِي', ajuz: 'وَعِمِي صَبَاحاً دَارَ عَبْلَةَ وَاسْلَمِي' },
-        { sadr: 'وَلَقَدْ ذَكَرْتُكِ وَالرِّمَاحُ نَوَاهِلٌ', ajuz: 'مِنِّي وَبِيضُ الْهِنْدِ تَقْطُرُ مِنْ دَمِي' },
-        { sadr: 'فَوَدِدْتُ تَقْبِيلَ السُّيُوفِ لأَنَّهَا', ajuz: 'لَمَعَتْ كَبَارِقِ ثَغْرِكِ الْمُتَبَسِّمِ' }
-      ]},
-      { id: 3, poet: 'طرفة بن العبد', title: 'معلقة طرفة (لخولة أطلال)', verses: [
-        { sadr: 'لِخَوْلَةَ أَطْلالٌ بِبُرْقَةِ ثَهْمَدِ', ajuz: 'تَلُوحُ كَبَاقِي الْوَشْمِ فِي ظَاهِرِ الْيَدِ' },
-        { sadr: 'وُقُوفاً بِهَا صَحْبِي عَلَيَّ مَطِيَّهُمْ', ajuz: 'يَقُولُونَ لا تَهْلِكْ أَسًى وَتَجَلَّدِ' },
-        { sadr: 'وَظُلْمُ ذَوِي الْقُرْبَى أَشَدُّ مَضَاضَةً', ajuz: 'عَلَى الْمَرْءِ مِنْ وَقْعِ الْحُسَامِ الْمُهَنَّدِ' }
-      ]}
-    ];
-    const searchInput = document.querySelector('#searchInput');
-    const poetsList = document.querySelector('#poetsList');
-    const poemsContainer = document.querySelector('#poemsContainer');
-    const toast = document.querySelector('#toast');
-    const favorites = new Set(JSON.parse(localStorage.getItem('diwan-favorites') || '[]'));
-    let selectedPoet = 'الكل';
-    let currentTab = 'all';
-    let toastTimer;
 
-    function normalize(text) {
-      return text.toLocaleLowerCase('ar').normalize('NFKC').replace(/[\u064B-\u065F\u0670]/g, '').replace(/[أإآ]/g, 'ا').trim();
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <span class="eyebrow">من ذاكرة الشعر العربي</span>
+        <h1>حكايةُ قصيدة،<br>وصوتُ زمنٍ بعيد</h1>
+        <p>رحلة إلى العصر الجاهلي؛ تعرّف على شعرائه، واقرأ مختارات من قصائدهم، وابحث في أبيات بقي صداها حيًّا عبر القرون.</p>
+        <form class="hero-search" id="search-form" role="search">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.3 4.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <label class="sr-only" for="search-input">ابحث عن شاعر أو قصيدة أو بيت</label>
+          <input id="search-input" type="search" placeholder="ابحث عن شاعر، قصيدة، أو بيت..." autocomplete="off">
+          <button class="search-button" type="submit">ابحث</button>
+        </form>
+        <div class="hero-meta" aria-label="إحصاءات المكتبة">
+          <span><b id="poet-total">٧</b> شعراء مختارون</span>
+          <span><b id="poem-total">٧</b> قصائد</span>
+          <span>محتوى ثقافي مجاني ومفتوح</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="main">
+      <section class="container" id="poets" aria-labelledby="poets-title">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">أصوات خالدة</span>
+            <h2 id="poets-title">تصفّح الشعراء</h2>
+            <p class="section-description">وجوه صنعت ملامح القصيدة العربية الأولى.</p>
+          </div>
+          <button class="text-link" type="button" id="clear-poet">عرض الجميع ←</button>
+        </div>
+        <div class="poet-strip" id="poet-list" aria-label="تصفية حسب الشاعر"></div>
+      </section>
+
+      <section class="container" id="library" aria-labelledby="library-title">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">من عيون الشعر</span>
+            <h2 id="library-title">مختارات القصائد</h2>
+            <p class="section-description">أبيات من قصائد ذائعة، مع نبذة موجزة عن سياقها.</p>
+          </div>
+        </div>
+        <div class="library-tools">
+          <div class="filters" role="group" aria-label="تصفية القصائد">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">الكل</button>
+            <button type="button" class="filter-btn" data-filter="حب وحنين" aria-pressed="false">حب وحنين</button>
+            <button type="button" class="filter-btn" data-filter="فخر وحماسة" aria-pressed="false">فخر وحماسة</button>
+            <button type="button" class="filter-btn" data-filter="حكمة" aria-pressed="false">حكمة</button>
+            <button type="button" class="filter-btn" data-filter="مفضلة" aria-pressed="false">مفضلاتي ♡</button>
+          </div>
+          <span class="result-count" id="result-count" aria-live="polite"></span>
+        </div>
+        <div class="poem-grid" id="poem-list"></div>
+      </section>
+
+      <aside class="container quote-banner" id="about">
+        <div class="quote-copy">
+          <p>الشعرُ ديوانُ العرب، به حفظوا أخبارهم، وصوّروا أيامهم، وخلّدوا تجاربهم.</p>
+          <small>عن مكانة الشعر في الذاكرة العربية</small>
+        </div>
+        <span class="quote-mark" aria-hidden="true">✦</span>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>ديوان — نافذة مفتوحة على الشعر الجاهلي.</span>
+      <span>النصوص مختارات تراثية، والتوثيق التفصيلي قيد الإضافة.</span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="poem-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <article class="modal">
+      <button class="modal-close" id="modal-close" type="button" aria-label="إغلاق">×</button>
+      <span class="section-kicker">من مختارات ديوان</span>
+      <h2 id="modal-title"></h2>
+      <div class="modal-poet" id="modal-poet"></div>
+      <div class="full-poem" id="modal-poem"></div>
+      <p class="modal-note" id="modal-note"></p>
+    </article>
+  </div>
+
+  <script>
+    const poets = [
+      { id: "imru", name: "امرؤ القيس", period: "توفي نحو 540م", bio: "من أشهر شعراء الجاهلية، ارتبط اسمه بالمعلّقة والوقوف على الأطلال." },
+      { id: "tarafa", name: "طرفة بن العبد", period: "نحو 543–569م", bio: "شاعر من أصحاب المعلّقات، عُرف بوصفه وتأمله في الحياة والزمن." },
+      { id: "zuhayr", name: "زهير بن أبي سلمى", period: "نحو 520–609م", bio: "من فحول الشعراء، عُرف بالحكمة والدعوة إلى السلم وإصلاح ذات البين." },
+      { id: "antara", name: "عنترة بن شداد", period: "نحو 525–608م", bio: "فارس وشاعر عبسي، جمع في شعره بين الفروسية والغزل والاعتزاز بالنفس." },
+      { id: "labid", name: "لبيد بن ربيعة", period: "نحو 560–661م", bio: "من أصحاب المعلّقات، طال عمره وشهد انتقالًا بين الجاهلية والإسلام." },
+      { id: "amr", name: "عمرو بن كلثوم", period: "نحو 526–584م", bio: "شاعر تغلبي اشتهر بمعلّقته الحماسية وبمكانته بين قومه." },
+      { id: "nabigha", name: "النابغة الذبياني", period: "نحو 535–604م", bio: "من كبار شعراء بلاط المناذرة، عُرف بجزالة شعره واعتذارياته." }
+    ];
+
+    const poems = [
+      {
+        id: "imru-atlal", poet: "imru", title: "قِفا نبكِ من ذكرى حبيبٍ ومنزلِ",
+        lines: ["قِفا نبكِ من ذكرى حبيبٍ ومنزلِ", "بسِقطِ اللِّوى بينَ الدَّخولِ فحَومَلِ"],
+        full: "قِفا نبكِ من ذكرى حبيبٍ ومنزلِ\nبسِقطِ اللِّوى بينَ الدَّخولِ فحَومَلِ\nفتوضحَ فالمقراةِ لم يعفُ رسمُها\nلما نسجتها من جنوبٍ وشمألِ",
+        tags: ["حب وحنين"], note: "مطلع معلّقة امرئ القيس، وفيه يقف الشاعر وصاحبه على آثار الديار مستحضرًا ذكرى الأحبة."
+      },
+      {
+        id: "tarafa-khawla", poet: "tarafa", title: "لخَولةَ أطلالٌ ببُرقةِ ثَهمدِ",
+        lines: ["لخَولةَ أطلالٌ ببُرقةِ ثَهمدِ", "تلوحُ كباقي الوشمِ في ظاهرِ اليدِ"],
+        full: "لخَولةَ أطلالٌ ببُرقةِ ثَهمدِ\nتلوحُ كباقي الوشمِ في ظاهرِ اليدِ\nوقوفًا بها صحبي عليَّ مطيَّهم\nيقولون لا تهلك أسًى وتجلَّدِ",
+        tags: ["حب وحنين"], note: "مطلع معلّقة طرفة بن العبد، يصوّر بقاء آثار الديار كما يبقى أثر الوشم."
+      },
+      {
+        id: "zuhayr-peace", poet: "zuhayr", title: "أمِن أمِّ أوفى دِمنةٌ لم تكلَّمِ",
+        lines: ["أمِن أمِّ أوفى دِمنةٌ لم تكلَّمِ", "بحَومانةِ الدَّراجِ فالمتثَلَّمِ"],
+        full: "أمِن أمِّ أوفى دِمنةٌ لم تكلَّمِ\nبحَومانةِ الدَّراجِ فالمتثَلَّمِ\nودارٌ لها بالرَّقمَتينِ كأنَّها\nمراجعُ وشمٍ في نواشرِ مِعصَمِ",
+        tags: ["حب وحنين"], note: "من مطلع معلّقة زهير، التي تجمع وصف الديار والحكمة وتمجيد الساعين إلى الصلح."
+      },
+      {
+        id: "antara-ratq", poet: "antara", title: "هل غادرَ الشعراءُ من متردَّمِ",
+        lines: ["هل غادرَ الشعراءُ من متردَّمِ", "أم هل عرفتَ الدارَ بعدَ توهُّمِ"],
+        full: "هل غادرَ الشعراءُ من متردَّمِ\nأم هل عرفتَ الدارَ بعدَ توهُّمِ\nيا دارَ عبلةَ بالجواءِ تكلَّمي\nوعِمي صباحًا دارَ عبلةَ واسلمي",
+        tags: ["فخر وحماسة", "حب وحنين"], note: "مطلع معلّقة عنترة، ويجمع بين استهلال تقليدي وذكر عبلة والفروسية."
+      },
+      {
+        id: "labid-diyar", poet: "labid", title: "عَفَتِ الديارُ محلُّها فمُقامُها",
+        lines: ["عَفَتِ الديارُ محلُّها فمُقامُها", "بمِنىً تأبَّدَ غَولُها فرِجامُها"],
+        full: "عَفَتِ الديارُ محلُّها فمُقامُها\nبمِنىً تأبَّدَ غَولُها فرِجامُها\nفمدافعُ الرَّيَّانِ عُرِّيَ رسمُها\nخَلَقًا كما ضَمِنَ الوُحيَّ سِلامُها",
+        tags: ["حكمة"], note: "مطلع معلّقة لبيد، وفيه وصف ما محته السنون من معالم الديار."
+      },
+      {
+        id: "amr-morning", poet: "amr", title: "ألا هُبّي بصحنِكِ فاصبَحينا",
+        lines: ["ألا هُبّي بصحنِكِ فاصبَحينا", "ولا تُبقي خُمورَ الأندرينا"],
+        full: "ألا هُبّي بصحنِكِ فاصبَحينا\nولا تُبقي خُمورَ الأندرينا\nمُشَعشَعةً كأنَّ الحُصَّ فيها\nإذا ما الماءُ خالطَها سخينا",
+        tags: ["فخر وحماسة"], note: "مطلع معلّقة عمرو بن كلثوم، وهي من أشهر قصائد الفخر القبلي في الشعر العربي."
+      },
+      {
+        id: "nabigha-mayya", poet: "nabigha", title: "يا دارَ ميّةَ بالعلياءِ فالسَّندِ",
+        lines: ["يا دارَ ميّةَ بالعلياءِ فالسَّندِ", "أقوَتْ وطالَ عليها سالفُ الأمدِ"],
+        full: "يا دارَ ميّةَ بالعلياءِ فالسَّندِ\nأقوَتْ وطالَ عليها سالفُ الأمدِ\nوقفتُ فيها أُصَيلانًا أُسائلُها\nعَيَّتْ جوابًا وما بالرَّبعِ من أحدِ",
+        tags: ["حب وحنين"], note: "مطلع قصيدة للنابغة الذبياني، يستهلها بذكر الديار والوقوف على آثارها."
+      }
+    ];
+
+    const poemList = document.getElementById("poem-list");
+    const poetList = document.getElementById("poet-list");
+    const searchInput = document.getElementById("search-input");
+    const resultCount = document.getElementById("result-count");
+    let activePoet = "";
+    let activeFilter = "all";
+    let query = "";
+    let favorites = new Set();
+    try {
+      favorites = new Set(JSON.parse(localStorage.getItem("diwan-favorites") || "[]"));
+    } catch (error) {
+      favorites = new Set();
     }
-    function showToast(message) {
-      toast.textContent = message;
-      toast.hidden = false;
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { toast.hidden = true; }, 2400);
-    }
+
+    const poetById = id => poets.find(poet => poet.id === id);
+    const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+    const heartIcon = filled => `<svg viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" aria-hidden="true"><path d="M20.8 8.8c0 4.2-8.8 10-8.8 10s-8.8-5.8-8.8-10a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>`;
+
     function renderPoets() {
-      const names = ['الكل', ...new Set(poems.map(poem => poem.poet))];
-      poetsList.replaceChildren(...names.map(name => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = `chip${selectedPoet === name ? ' active' : ''}`;
-        button.textContent = name;
-        button.setAttribute('aria-pressed', String(selectedPoet === name));
-        button.addEventListener('click', () => { selectedPoet = name; renderPoets(); renderPoems(); });
-        return button;
-      }));
+      poetList.innerHTML = poets.map(poet => `
+        <button class="poet-chip ${activePoet === poet.id ? "active" : ""}" type="button" data-poet="${poet.id}" aria-pressed="${activePoet === poet.id}">
+          <span class="poet-avatar" aria-hidden="true">${escapeHTML(poet.name.slice(0, 1))}</span>
+          <span><strong>${escapeHTML(poet.name)}</strong><small>${escapeHTML(poet.period)}</small></span>
+        </button>`).join("");
     }
-    function poemText(poem) {
-      return `${poem.title} — ${poem.poet}\n${poem.verses.map(verse => `${verse.sadr} — ${verse.ajuz}`).join('\n')}`;
-    }
-    function makeCard(poem) {
-      const card = document.createElement('article');
-      card.className = 'poem-card';
-      const header = document.createElement('div');
-      header.className = 'poem-head';
-      const title = document.createElement('h3');
-      title.className = 'poem-title';
-      title.textContent = poem.title;
-      const badge = document.createElement('span');
-      badge.className = 'poet-badge';
-      badge.textContent = poem.poet;
-      header.append(title, badge);
-      const verses = document.createElement('div');
-      verses.className = 'verses';
-      for (const verse of poem.verses) {
-        const row = document.createElement('div');
-        row.className = 'verse';
-        const sadr = document.createElement('span');
-        sadr.textContent = verse.sadr;
-        const ajuz = document.createElement('span');
-        ajuz.className = 'ajuz';
-        ajuz.textContent = verse.ajuz;
-        row.append(sadr, ajuz);
-        verses.append(row);
-      }
-      const actions = document.createElement('div');
-      actions.className = 'actions';
-      const copy = document.createElement('button');
-      copy.className = 'action';
-      copy.type = 'button';
-      copy.textContent = 'نسخ الأبيات';
-      copy.addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText(poemText(poem)); showToast('تم نسخ الأبيات'); }
-        catch { showToast('تعذّر النسخ؛ تحقق من أذونات المتصفح'); }
+
+    function filteredPoems() {
+      const normalized = query.trim().toLocaleLowerCase("ar");
+      return poems.filter(poem => {
+        const poet = poetById(poem.poet);
+        const matchesPoet = !activePoet || poem.poet === activePoet;
+        const matchesFilter = activeFilter === "all" ||
+          (activeFilter === "مفضلة" ? favorites.has(poem.id) : poem.tags.includes(activeFilter));
+        const searchText = [poem.title, poem.lines.join(" "), poem.full, poet.name, poet.bio, ...poem.tags].join(" ").toLocaleLowerCase("ar");
+        return matchesPoet && matchesFilter && (!normalized || searchText.includes(normalized));
       });
-      const favorite = document.createElement('button');
-      favorite.className = `action favorite${favorites.has(poem.id) ? ' active' : ''}`;
-      favorite.type = 'button';
-      favorite.setAttribute('aria-pressed', String(favorites.has(poem.id)));
-      favorite.textContent = favorites.has(poem.id) ? '♥ في المفضلة' : '♡ أضف للمفضلة';
-      favorite.addEventListener('click', () => {
-        if (favorites.has(poem.id)) { favorites.delete(poem.id); showToast('أزيلت القصيدة من المفضلة'); }
-        else { favorites.add(poem.id); showToast('أضيفت القصيدة إلى المفضلة'); }
-        localStorage.setItem('diwan-favorites', JSON.stringify([...favorites]));
-        renderPoems();
-      });
-      actions.append(copy, favorite);
-      card.append(header, verses, actions);
-      return card;
     }
+
     function renderPoems() {
-      const query = normalize(searchInput.value);
-      const visible = poems.filter(poem => {
-        const text = normalize(`${poem.poet} ${poem.title} ${poem.verses.map(v => `${v.sadr} ${v.ajuz}`).join(' ')}`);
-        return (selectedPoet === 'الكل' || poem.poet === selectedPoet)
-          && (currentTab !== 'fav' || favorites.has(poem.id))
-          && (!query || text.includes(query));
+      const filtered = filteredPoems();
+      resultCount.textContent = `عرض ${filtered.length} من ${poems.length} قصائد`;
+      if (!filtered.length) {
+        poemList.innerHTML = `<div class="empty-state">لا توجد نتائج مطابقة. جرّب كلمة أخرى أو أزل بعض عوامل التصفية.</div>`;
+        return;
+      }
+      poemList.innerHTML = filtered.map(poem => {
+        const poet = poetById(poem.poet);
+        const saved = favorites.has(poem.id);
+        return `
+          <article class="poem-card">
+            <div class="poem-top"><span class="poet-label">${escapeHTML(poet.name)}</span><span class="poem-era">العصر الجاهلي</span></div>
+            <h3>${escapeHTML(poem.title)}</h3>
+            <p class="poem-lines">${poem.lines.map(line => `<span>${escapeHTML(line)}</span>`).join("")}</p>
+            <div class="poem-bottom">
+              <div class="tag-row">${poem.tags.map(tag => `<span class="tag">${escapeHTML(tag)}</span>`).join("")}</div>
+              <div class="card-actions">
+                <button class="read-more" type="button" data-open="${poem.id}">اقرأ المزيد</button>
+                <button class="icon-button ${saved ? "saved" : ""}" type="button" data-favorite="${poem.id}" aria-label="${saved ? "إزالة من المفضلة" : "إضافة إلى المفضلة"}" aria-pressed="${saved}">${heartIcon(saved)}</button>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function setFilter(filter) {
+      activeFilter = filter;
+      document.querySelectorAll(".filter-btn").forEach(button => {
+        const selected = button.dataset.filter === filter;
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", String(selected));
       });
-      poemsContainer.replaceChildren();
-      const count = document.createElement('p');
-      count.className = 'result-count';
-      count.textContent = `${visible.length} ${visible.length === 1 ? 'قصيدة' : 'قصائد'}`;
-      poemsContainer.append(count);
-      if (!visible.length) {
-        const empty = document.createElement('div');
-        empty.className = 'empty';
-        empty.textContent = currentTab === 'fav' && !query ? 'لم تضف قصائد إلى المفضلة بعد. اضغط على ♡ بجانب أي قصيدة لحفظها.' : 'لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى.';
-        poemsContainer.append(empty);
-        return;
-      }
-      visible.forEach(poem => poemsContainer.append(makeCard(poem)));
-    }
-    document.querySelector('#themeButton').addEventListener('click', event => {
-      const dark = document.documentElement.dataset.theme !== 'dark';
-      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-      localStorage.setItem('diwan-theme', dark ? 'dark' : 'light');
-      event.currentTarget.textContent = dark ? '☀️' : '🌙';
-      event.currentTarget.setAttribute('aria-label', dark ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الداكن');
-    });
-    document.querySelectorAll('.nav-item').forEach(button => button.addEventListener('click', async () => {
-      const tab = button.dataset.tab;
-      if (tab === 'share') {
-        try {
-          if (navigator.share) await navigator.share({ title: document.title, text: 'تصفّح ديوان شعراء العصر الجاهلي', url: location.href });
-          else { await navigator.clipboard.writeText(location.href); showToast('تم نسخ رابط التطبيق لمشاركته'); }
-        } catch (error) {
-          if (error.name !== 'AbortError') showToast('تعذّرت المشاركة؛ حاول نسخ الرابط من شريط العنوان');
-        }
-        return;
-      }
-      currentTab = tab;
-      document.querySelectorAll('.nav-item').forEach(item => item.classList.toggle('active', item === button));
       renderPoems();
-    }));
-    searchInput.addEventListener('input', renderPoems);
-    const savedTheme = localStorage.getItem('diwan-theme');
-    if (savedTheme === 'dark') {
-      document.documentElement.dataset.theme = 'dark';
-      document.querySelector('#themeButton').textContent = '☀️';
-      document.querySelector('#themeButton').setAttribute('aria-label', 'تفعيل الوضع الفاتح');
     }
+
+    function showPoem(id) {
+      const poem = poems.find(item => item.id === id);
+      if (!poem) return;
+      const poet = poetById(poem.poet);
+      document.getElementById("modal-title").textContent = poem.title;
+      document.getElementById("modal-poet").textContent = poet.name;
+      document.getElementById("modal-poem").textContent = poem.full;
+      document.getElementById("modal-note").textContent = poem.note;
+      const modal = document.getElementById("poem-modal");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.getElementById("modal-close").focus();
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("poem-modal");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    poetList.addEventListener("click", event => {
+      const button = event.target.closest("[data-poet]");
+      if (!button) return;
+      activePoet = activePoet === button.dataset.poet ? "" : button.dataset.poet;
+      renderPoets();
+      renderPoems();
+      document.getElementById("library").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    document.getElementById("clear-poet").addEventListener("click", () => {
+      activePoet = "";
+      renderPoets();
+      renderPoems();
+    });
+    document.querySelector(".filters").addEventListener("click", event => {
+      const button = event.target.closest("[data-filter]");
+      if (button) setFilter(button.dataset.filter);
+    });
+    poemList.addEventListener("click", event => {
+      const openButton = event.target.closest("[data-open]");
+      if (openButton) showPoem(openButton.dataset.open);
+      const favoriteButton = event.target.closest("[data-favorite]");
+      if (favoriteButton) {
+        const id = favoriteButton.dataset.favorite;
+        if (favorites.has(id)) favorites.delete(id);
+        else favorites.add(id);
+        try {
+          localStorage.setItem("diwan-favorites", JSON.stringify([...favorites]));
+        } catch (error) {
+          // Favorites still work for this page view when browser storage is unavailable.
+        }
+        renderPoems();
+      }
+    });
+    searchInput.addEventListener("input", () => {
+      query = searchInput.value;
+      renderPoems();
+    });
+    document.getElementById("search-form").addEventListener("submit", event => {
+      event.preventDefault();
+      query = searchInput.value;
+      renderPoems();
+      document.getElementById("library").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    document.getElementById("modal-close").addEventListener("click", closeModal);
+    document.getElementById("poem-modal").addEventListener("click", event => {
+      if (event.target.id === "poem-modal") closeModal();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeModal();
+    });
+
+    document.getElementById("poet-total").textContent = new Intl.NumberFormat("ar").format(poets.length);
+    document.getElementById("poem-total").textContent = new Intl.NumberFormat("ar").format(poems.length);
     renderPoets();
     renderPoems();
   </script>
