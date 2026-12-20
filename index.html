@@ -50,6 +50,35 @@
       display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid rgba(234,217,185,.65);
       border-radius: 50%; color: var(--gold-light); font-family: var(--serif); font-size: 1.25rem;
     }
+    /* ألوان الوضع الداكن */
+body.dark-mode {
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --paper: #0f172a;
+  --card: #1e293b;
+  --line: #334155;
+  --shadow: 0 16px 42px rgba(0, 0, 0, .4);
+}
+
+/* تنسيق أزرار التحكم العلوية */
+.controls-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.tool-btn {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  transition: 0.2s;
+}
+.tool-btn:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+}
     .nav-links { display: flex; gap: 28px; color: rgba(255,255,255,.77); font-size: .92rem; }
     .nav-links a:hover { color: #fff; }
     .nav-note { color: var(--gold-light); font-size: .84rem; }
@@ -209,6 +238,7 @@
         <a href="#about">عن المكتبة</a>
       </nav>
       <span class="nav-note">مكتبة الشعر العربي القديم</span>
+      <button id="toggle-tashkeel" class="tashkeel-btn" type="button">إخفاء التشكيل</button>
     </div>
   </header>
 
@@ -496,6 +526,31 @@
     document.addEventListener("keydown", event => {
       if (event.key === "Escape") closeModal();
     });
+    // تشغيل زر إخفاء وإظهار التشكيل
+const tashkeelBtn = document.getElementById('toggle-tashkeel');
+let showTashkeel = true;
+
+if (tashkeelBtn) {
+  tashkeelBtn.addEventListener('click', () => {
+    showTashkeel = !showTashkeel;
+    tashkeelBtn.textContent = showTashkeel ? 'إخفاء التشكيل' : 'إظهار التشكيل';
+    
+    // تحديد جميع عناصر الأبيات والقصائد في الصفحة
+    const textElements = document.querySelectorAll('.poem-card, .verse, .poem-text, p, h1, h2, h3');
+    
+    textElements.forEach(el => {
+      if (!el.dataset.originalText) {
+        el.dataset.originalText = el.innerHTML;
+      }
+      if (showTashkeel) {
+        el.innerHTML = el.dataset.originalText;
+      } else {
+        // إزالة الحركات التشكيلية (الفتحة، الضمة، الكسرة، الشدة، السكون، التنوين)
+        el.innerHTML = el.dataset.originalText.replace(/[\u064B-\u065F\u0670]/g, '');
+      }
+    });
+  });
+}
 
     document.getElementById("poet-total").textContent = new Intl.NumberFormat("ar").format(poets.length);
     document.getElementById("poem-total").textContent = new Intl.NumberFormat("ar").format(poems.length);
